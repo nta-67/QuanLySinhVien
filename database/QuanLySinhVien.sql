@@ -69,6 +69,16 @@ CREATE TABLE DIEM (
 );
 GO
 
+CREATE TABLE TAIKHOAN (
+    TenDangNhap VARCHAR(50)   NOT NULL,
+    MatKhau     VARBINARY(32) NOT NULL, -- mật khẩu đã băm SHA-256
+    CONSTRAINT PK_TAIKHOAN PRIMARY KEY (TenDangNhap)
+);
+GO
+
+-- Tài khoản mẫu: tên đăng nhập admin, mật khẩu admin@123
+INSERT INTO TAIKHOAN VALUES ('admin', HASHBYTES('SHA2_256', N'admin@123'));
+
 INSERT INTO KHOA VALUES ('CNTT', N'Công nghệ thông tin', '0123456788');
 INSERT INTO KHOA VALUES ('KT',   N'Kinh tế',             '0241234568');
 
