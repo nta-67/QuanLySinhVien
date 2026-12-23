@@ -11,7 +11,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec.mainClass>qlsv.App</exec.mainClass>
+        <exec.mainClass>quanly.QuanLy</exec.mainClass>
     </properties>
 
     <dependencies>

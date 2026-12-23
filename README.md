@@ -3,7 +3,9 @@
 Đồ án Java: quản lý lớp, sinh viên, môn học và điểm. Giao diện Swing, kết nối SQL Server bằng JDBC.
 
 ## Chức năng
-- 4 form: Quản lý lớp, Quản lý sinh viên, Quản lý môn học, Quản lý điểm (có form chính MainFrame).
+- Form đăng nhập hiện ra đầu tiên; tài khoản lưu ở bảng TAIKHOAN (tài khoản mẫu ghi trong `database/ThemBangTaiKhoan.sql`).
+- Các form được thiết kế bằng tab Design của NetBeans (mỗi form là một cặp `.java` + `.form`).
+- Trang chính mở 4 form: Quản lý lớp, sinh viên, môn học và điểm.
 - Mỗi form có: thêm, sửa, xóa, tìm kiếm, làm mới; kiểm tra dữ liệu nhập và báo lỗi bằng tiếng Việt.
 - Điểm tổng kết tự tính trong CSDL (30% điểm quá trình + 70% điểm thi).
 
@@ -14,16 +16,17 @@
 
 ## Cách chạy
 1. Mở SSMS, chạy file `database/QuanLySinhVien.sql` để tạo CSDL và dữ liệu mẫu.
-2. Mở file `src/main/java/qlsv/db/DBConnection.java`, sửa `USER` và `PASS` cho đúng với SQL Server của bạn.
+2. Mở file `src/main/java/quanly/KetNoiCSDL.java`, sửa `USER` và `PASS` cho đúng với SQL Server của bạn.
 3. Mở project trong NetBeans (File > Open Project, chọn thư mục này). NetBeans tự tải thư viện JDBC.
-4. Chuột phải project > Run (hoặc chạy file `App.java`).
+4. Chuột phải project > Run (hoặc chạy file `QuanLy.java`).
 
 ## Cấu trúc thư mục
 ```
 database/QuanLySinhVien.sql      script tạo CSDL + dữ liệu mẫu
-src/main/java/qlsv/App.java      điểm khởi chạy
-src/main/java/qlsv/db/           kết nối CSDL
-src/main/java/qlsv/model/        các lớp đối tượng (Lop, SinhVien, MonHoc, Diem)
-src/main/java/qlsv/dao/          truy vấn SQL (thêm, sửa, xóa, tìm kiếm)
-src/main/java/qlsv/ui/           các form giao diện
+database/ThemBangTaiKhoan.sql     chỉ thêm bảng tài khoản vào CSDL đang có
+src/main/java/quanly/             toàn bộ code, mỗi form là một cặp .java + .form
+    QuanLy.java                   điểm khởi chạy
+    KetNoiCSDL.java               kết nối CSDL và các hàm dùng chung
+    DangNhap, Trang               đăng nhập, trang chính
+    QuanLyLop, QuanLySinhVien, QuanLyMonHoc, QuanLyKetQua (điểm)
 ```
